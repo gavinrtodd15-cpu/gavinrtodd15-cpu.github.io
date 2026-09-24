@@ -14,6 +14,9 @@
 <header class="site-header">
   <nav class="navbar" id="navbar">
     <a class="nav-brand" href="#top">GT</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -25,24 +28,63 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="hero-photo-placeholder" aria-hidden="true">
+      <span>Photo coming soon</span>
+    </div>
     <h1>Gavin Todd</h1>
     <p class="hero-subtitle">Enter the World of Artificial Intelligence — AI 109</p>
+    <p class="hero-tagline">Student-athlete at Catholic University · Sales &amp; Marketing</p>
   </section>
 
   <section id="about">
     <h2>About Me</h2>
+    <p>
+      I'm Gavin Todd, a Business Administration student at Catholic University with a focus in sales and marketing.
+      I grew up in Doylestown, Pennsylvania, and carry that hometown work ethic into everything I do.
+      Beyond the classroom, I play lacrosse for Catholic University, which has taught me discipline, teamwork, and how to perform under pressure.
+      Through my AI 109 coursework, I'm exploring AI tools and building this site as my first step into web development.
+      I'm looking forward to growing my skills in sales, marketing, and technology as I continue through my degree.
+    </p>
   </section>
 
   <section id="skills">
     <h2>Skills &amp; Tools</h2>
+    <ul class="pill-list">
+      <li class="pill">Claude Code</li>
+      <li class="pill">AI Tools</li>
+      <li class="pill">Microsoft Excel</li>
+      <li class="pill">Microsoft PowerPoint</li>
+    </ul>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="card">
+        <div class="card-header">
+          <h3>Assignment 3: JavaScript Game</h3>
+          <span class="badge">Coming Soon</span>
+        </div>
+        <p>A JavaScript game with an AI component, built on top of this site.</p>
+        <!-- ASSIGNMENT 3: replace href="#" with "game/" and remove the disabled class -->
+        <a href="#" class="btn btn-disabled" aria-disabled="true" tabindex="-1">Play (coming soon)</a>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>GitHub</h3>
+        </div>
+        <p>Check out my repositories and other work on GitHub.</p>
+        <a href="https://github.com/gavinrtodd15-cpu" class="btn btn-primary" target="_blank" rel="noopener noreferrer">View my GitHub &rarr;</a>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
+    <ul class="contact-list">
+      <li><a href="mailto:gavintodd422@gmail.com">gavintodd422@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/gavin-todd-b5a44141b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
   </section>
 </main>
 
