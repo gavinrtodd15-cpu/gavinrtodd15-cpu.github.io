@@ -104,9 +104,23 @@ section:last-of-type {
 
 /* Hero */
 .hero {
+  position: relative;
   text-align: center;
   padding-top: 96px;
   padding-bottom: 96px;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .hero-photo-placeholder {
@@ -178,6 +192,12 @@ section:last-of-type {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .card-header {
@@ -214,11 +234,17 @@ section:last-of-type {
   border-radius: 10px;
   font-weight: 600;
   border: 1px solid var(--accent);
+  transition: transform 250ms ease, box-shadow 250ms ease;
 }
 
 .btn-primary {
   color: var(--bg);
   background: var(--accent);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .btn-disabled {
@@ -306,5 +332,34 @@ section:last-of-type {
 @media (min-width: 641px) and (max-width: 900px) {
   .project-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Fade-up on scroll */
+.fade-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .btn {
+    transition: none;
   }
 }
