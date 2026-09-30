@@ -157,13 +157,13 @@ section:last-of-type {
 
 .hero-photo {
   display: block;
-  width: 160px;
-  height: 160px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto 24px;
   object-fit: cover;
-  clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 20px var(--accent-glow);
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
   background: var(--surface);
 }
 
