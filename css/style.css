@@ -155,24 +155,16 @@ section:last-of-type {
   z-index: -1;
 }
 
-.hero-photo-placeholder {
-  width: 140px;
-  height: 140px;
+.hero-photo {
+  display: block;
+  width: 160px;
+  height: 160px;
   margin: 0 auto 24px;
+  object-fit: cover;
   clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%);
   border: 2px solid var(--accent);
   box-shadow: 0 0 20px var(--accent-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: var(--surface);
-  color: var(--muted);
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-align: center;
-  padding: 12px;
 }
 
 .hero h1 {
