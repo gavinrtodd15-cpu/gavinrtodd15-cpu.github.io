@@ -1,0 +1,242 @@
+/* Goalie Showdown: builds on ../css/style.css tokens */
+
+.back-link {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.game-intro {
+  padding: 48px 0 24px;
+  border-bottom: none;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+}
+
+.game-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.game-lede {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.game-area {
+  padding: 16px 0 48px;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Canvas stage */
+.stage {
+  position: relative;
+  border: 2px solid var(--border);
+  border-top: 4px solid var(--accent);
+  background: #000;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 10, 10, 0.82);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay-box {
+  max-width: 340px;
+  text-align: center;
+}
+
+.overlay-box h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.overlay-box p {
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.overlay-best {
+  color: var(--muted) !important;
+  font-size: 0.9rem;
+}
+
+.overlay-box .btn {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Goalie Brain panel */
+.brain {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.brain h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.brain-sub {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.brain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.zone {
+  --heat: 0.17;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 30, 30, calc(var(--heat) * 0.9));
+  transition: background 0.3s ease;
+}
+
+.zone span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.zone b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.zone.guess {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.zone.shot::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--text);
+}
+
+.brain-status {
+  min-height: 3em;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.sound-toggle {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Info cards */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.info-grid h3 {
+  margin-top: 0;
+}
+
+.info-grid ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.info-grid li,
+.info-grid p {
+  color: var(--muted);
+}
+
+.info-grid b {
+  color: var(--text);
+}
+
+@media (max-width: 800px) {
+  .game-layout,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-area {
+    padding-bottom: 32px;
+  }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goalie Showdown | Gavin Todd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar">
+    <a class="nav-brand" href="../index.html">GT</a>
+    <a class="back-link" href="../index.html#projects">&larr; Back to site</a>
+  </nav>
+</header>
+
+<main>
+  <section class="game-intro">
+    <p class="eyebrow">Assignment 3 · AI 109</p>
+    <h1 class="game-title">Goalie Showdown</h1>
+    <p class="game-lede">Ten shots against a goalie that studies you. Every shot you take teaches it where you like to shoot, so the longer you play, the harder you have to work to fool it.</p>
+  </section>
+
+  <section class="game-area">
+    <div class="game-layout">
+      <div class="stage">
+        <canvas id="game" width="320" height="240" aria-label="Goalie Showdown game. Aim at the goal and shoot." role="img"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-box">
+            <h2 id="overlayTitle">Goalie Showdown</h2>
+            <p id="overlayText">Aim at the net. Beat the goalie. It's learning your habits.</p>
+            <p class="overlay-best" id="overlayBest"></p>
+            <button class="btn btn-primary" id="startBtn" type="button">Start game</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="brain" aria-live="polite">
+        <h2>Goalie Brain</h2>
+        <p class="brain-sub">Where the AI thinks your next shot is going</p>
+        <div class="brain-grid" id="brainGrid">
+          <div class="zone" data-zone="0"><span>Top left</span><b>17%</b></div>
+          <div class="zone" data-zone="1"><span>Top mid</span><b>17%</b></div>
+          <div class="zone" data-zone="2"><span>Top right</span><b>17%</b></div>
+          <div class="zone" data-zone="3"><span>Low left</span><b>17%</b></div>
+          <div class="zone" data-zone="4"><span>Low mid</span><b>17%</b></div>
+          <div class="zone" data-zone="5"><span>Low right</span><b>17%</b></div>
+        </div>
+        <p class="brain-status" id="brainStatus">No shots yet. The goalie is guessing.</p>
+        <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="game-info">
+    <div class="info-grid">
+      <div class="card">
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Mouse:</b> aim with the cursor, click to shoot.</li>
+          <li><b>Keyboard:</b> arrow keys or WASD to aim, Space to shoot.</li>
+          <li><b>Phone:</b> tap where you want to shoot.</li>
+          <li>You have 4 seconds per shot. Aim outside the posts and it's wide.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How the AI works</h3>
+        <p>The goalie splits the net into six zones and keeps a running count of where you shoot. It also tracks which zone you go to <i>after</i> each zone, so it can catch patterns like "top left, then low right."</p>
+        <p>Before each shot it blends those two models into a probability for every zone (shown in the Goalie Brain), then dives toward its best guess. Older shots fade out, so it adapts if you change your style. Its reactions also get faster as the game goes on.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Gavin Todd · AI 109</p>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
